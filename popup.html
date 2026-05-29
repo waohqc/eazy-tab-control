@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="popupTitle">Eazy Tab Control</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <h1>Eazy Tab Control</h1>
+          <p data-i18n="popupSubtitle">标签页动作控制台</p>
+        </div>
+      </header>
+
+      <section class="status-strip" aria-label="当前快捷键" data-i18n-aria-label="currentShortcutsAria">
+        <div>
+          <span class="label" data-i18n="statusNew">新增</span>
+          <strong id="newShortcut" data-i18n="loading">读取中</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="statusClose">关闭</span>
+          <strong id="closeShortcut" data-i18n="loading">读取中</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <span data-i18n="newTabPositionTitle">新增标签页位置</span>
+          <small data-i18n="instantSave">即时保存</small>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="新增标签页位置" data-i18n-aria-label="newTabPositionAria" data-setting="newTabPosition">
+          <button type="button" data-value="after-current" data-i18n="positionAfterCurrent">当前右侧</button>
+          <button type="button" data-value="before-current" data-i18n="positionBeforeCurrent">当前左侧</button>
+          <button type="button" data-value="first" data-i18n="positionFirst">窗口开头</button>
+          <button type="button" data-value="last" data-i18n="positionLast">窗口末尾</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <span data-i18n="closeReturnTitle">关闭后回到</span>
+          <small data-i18n="priorityStrategy">优先级策略</small>
+        </div>
+        <div class="segmented grid" role="radiogroup" aria-label="关闭后回到" data-i18n-aria-label="closeReturnAria" data-setting="closeReturnTarget">
+          <button type="button" data-value="last-active" data-i18n="returnLastActive">上次访问</button>
+          <button type="button" data-value="left" data-i18n="returnLeft">左侧标签</button>
+          <button type="button" data-value="right" data-i18n="returnRight">右侧标签</button>
+          <button type="button" data-value="opener" data-i18n="returnOpener">来源标签</button>
+          <button type="button" data-value="first" data-i18n="returnFirst">第一个</button>
+          <button type="button" data-value="last" data-i18n="returnLast">最后一个</button>
+        </div>
+      </section>
+
+      <section class="toggles">
+        <label class="switch-row">
+          <input id="newTabActive" type="checkbox">
+          <span class="switch" aria-hidden="true"></span>
+          <span data-i18n="newTabActiveLabel">新建后立即切换过去</span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button class="primary" id="runNew" type="button" data-i18n="runNewTab">新建标签</button>
+        <button class="danger" id="runClose" type="button" data-i18n="runCloseTab">关闭当前</button>
+      </div>
+
+      <footer class="footer">
+        <button id="openOptions" type="button" data-i18n="openOptions">完整设置</button>
+        <button id="openShortcuts" type="button" data-i18n="openShortcuts">去激活快捷键</button>
+      </footer>
+    </main>
+    <script src="i18n.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
