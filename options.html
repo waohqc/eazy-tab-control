@@ -1,188 +1,39 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-i18n="optionsTitle">Eazy Tab Control 设置</title>
-    <link rel="stylesheet" href="options.css">
-  </head>
-  <body>
-    <main class="page">
-      <section class="hero" aria-labelledby="title">
-        <div class="brand-lockup">
-          <div class="device-mark" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div>
-            <p class="eyebrow" data-i18n="heroEyebrow">TAB CONTROL DECK</p>
-            <h1 id="title">Eazy Tab Control</h1>
-          </div>
-        </div>
-
-        <div class="hero-grid">
-          <div>
-            <p class="lead" data-i18n="heroLead">把新建标签页的位置、关闭后的返回目标和快捷键入口集中在一个干净的控制台里。</p>
-            <div class="quick-actions">
-              <button class="primary" id="openShortcuts" type="button" data-i18n="openShortcuts">去激活快捷键</button>
-              <button id="resetSettings" type="button" data-i18n="resetSettings">恢复默认</button>
-            </div>
-          </div>
-          <div class="readout" aria-label="当前快捷键" data-i18n-aria-label="currentShortcutsAria">
-            <div>
-              <span data-i18n="readoutNewTab">NEW TAB</span>
-              <strong id="newShortcut" data-i18n="loading">读取中</strong>
-            </div>
-            <div>
-              <span data-i18n="readoutCloseTab">CLOSE TAB</span>
-              <strong id="closeShortcut" data-i18n="loading">读取中</strong>
-            </div>
-          </div>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle">Eazy Tab Control 设置</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="ui.js"></script>
+</head>
+<body class="options">
+  <header class="topbar"><div class="brand"><img src="assets/icon-48.png" alt=""><strong>Eazy Tab Control</strong></div></header>
+  <main>
+    <h1 data-i18n="openOptions">完整设置</h1>
+    <p class="intro" data-i18n="scopeNote">使用 Chrome 自带的新建、关闭快捷键或标签栏的 + 和 ×，即可应用规则，无需绑定快捷键。</p>
+    <div class="layout">
+      <div class="rules">
+        <section class="card">
+          <h2 data-i18n="newTabHeading">新增标签页</h2>
+          <label class="field"><span data-i18n="newTabPositionTitle">新增标签页位置</span><select data-setting="newTabPosition"></select></label>
+          <div class="tab-preview" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span id="previewNew"><b aria-hidden="true">＋</b><span data-i18n="runNewTab">新建标签</span></span></div>
+          <label class="field"><span data-i18n="newTabActiveLabel">新建后立即切换过去</span><input type="checkbox" data-setting="newTabActive"></label>
+        </section>
+        <section class="card">
+          <h2 data-i18n="closeHeading">关闭后回到</h2>
+          <label class="field"><span data-i18n="closeReturnTitle">关闭后回到</span><select data-setting="closeReturnTarget"></select></label>
+          <label class="field"><span data-i18n="closeLastTabTitle">扩展关闭最后一个标签时</span><select data-setting="closeLastTabAction"></select></label>
+        </section>
+      </div>
+      <section class="card shortcuts">
+        <h2 data-i18n="currentShortcutsAria">扩展专用快捷键</h2>
+        <div class="field"><span data-i18n="runNewTab">新建标签</span><kbd data-command="eazy-new-tab"></kbd></div>
+        <div class="field"><span data-i18n="runCloseTab">关闭当前</span><kbd data-command="eazy-close-tab"></kbd></div>
+        <button type="button" id="openShortcuts" data-i18n="openShortcuts">设置快捷键</button>
       </section>
-
-      <section class="matrix">
-        <article class="module">
-          <div class="module-head">
-            <div>
-              <p class="kicker" data-i18n="createKicker">CREATE</p>
-              <h2 data-i18n="newTabHeading">新增标签页</h2>
-            </div>
-            <span class="chip" data-i18n="realTimeSaved">实时保存</span>
-          </div>
-
-          <div class="choice-list" data-setting="newTabPosition">
-            <button type="button" data-value="after-current">
-              <span data-i18n="positionAfterCurrent">当前右侧</span>
-              <small data-i18n="positionAfterDescription">最接近浏览器原生体验</small>
-            </button>
-            <button type="button" data-value="before-current">
-              <span data-i18n="positionBeforeCurrent">当前左侧</span>
-              <small data-i18n="positionBeforeDescription">适合按阅读顺序插入</small>
-            </button>
-            <button type="button" data-value="first">
-              <span data-i18n="positionFirst">窗口开头</span>
-              <small data-i18n="positionFirstDescription">固定在标签队列前段</small>
-            </button>
-            <button type="button" data-value="last">
-              <span data-i18n="positionLast">窗口末尾</span>
-              <small data-i18n="positionLastDescription">保持当前区域不被打断</small>
-            </button>
-          </div>
-
-          <label class="switch-row">
-            <input id="newTabActive" type="checkbox">
-            <span class="switch" aria-hidden="true"></span>
-            <span>
-              <strong data-i18n="newTabActiveTitle">新建后立即切换过去</strong>
-              <small data-i18n="newTabActiveDescription">关闭后返回策略不受影响</small>
-            </span>
-          </label>
-        </article>
-
-        <article class="module">
-          <div class="module-head">
-            <div>
-              <p class="kicker" data-i18n="closeKicker">CLOSE</p>
-              <h2 data-i18n="closeHeading">关闭后回到</h2>
-            </div>
-            <span class="chip amber" data-i18n="fallbackAvailable">可回退</span>
-          </div>
-
-          <div class="choice-list compact" data-setting="closeReturnTarget">
-            <button type="button" data-value="last-active">
-              <span data-i18n="returnLastActive">上次访问</span>
-              <small data-i18n="returnLastActiveDescription">按最近激活记录跳转</small>
-            </button>
-            <button type="button" data-value="left">
-              <span data-i18n="returnLeft">左侧标签</span>
-              <small data-i18n="returnLeftDescription">左侧不存在时自动回退</small>
-            </button>
-            <button type="button" data-value="right">
-              <span data-i18n="returnRight">右侧标签</span>
-              <small data-i18n="returnRightDescription">右侧不存在时自动回退</small>
-            </button>
-            <button type="button" data-value="opener">
-              <span data-i18n="returnOpener">来源标签</span>
-              <small data-i18n="returnOpenerDescription">优先返回打开它的页面</small>
-            </button>
-            <button type="button" data-value="first">
-              <span data-i18n="returnFirst">第一个</span>
-              <small data-i18n="returnFirstDescription">回到窗口最前方</small>
-            </button>
-            <button type="button" data-value="last">
-              <span data-i18n="returnLast">最后一个</span>
-              <small data-i18n="returnLastDescription">回到窗口末尾</small>
-            </button>
-            <button type="button" data-value="chrome-default">
-              <span data-i18n="returnChromeDefault">Chrome 默认</span>
-              <small data-i18n="returnChromeDefaultDescription">只关闭，不主动切换</small>
-            </button>
-          </div>
-
-          <label class="select-row" for="closeLastTabAction">
-            <span>
-              <strong data-i18n="closeLastTabTitle">关闭最后一个标签页</strong>
-              <small data-i18n="closeLastTabDescription">避免误关窗口时推荐保留空白页</small>
-            </span>
-            <select id="closeLastTabAction">
-              <option value="replace" data-i18n="lastTabReplace">创建空白页后关闭</option>
-              <option value="close-window" data-i18n="lastTabCloseWindow">按 Chrome 默认关闭窗口</option>
-            </select>
-          </label>
-        </article>
-      </section>
-
-      <section class="notice" id="notice">
-        <strong data-i18n="noticeTitle">快捷键说明</strong>
-        <p data-i18n="noticeBody">扩展已经按 Mac 使用 Command、Windows/Linux 使用 Ctrl 的方式声明默认快捷键。Chrome 会优先保留浏览器原生命令，如果当前显示“未启用”，请到快捷键页面激活 Chrome 允许的组合。</p>
-      </section>
-
-      <section class="shortcut-example" aria-labelledby="shortcutExampleTitle">
-        <div class="example-head">
-          <div>
-            <p class="kicker" data-i18n="shortcutExampleKicker">SHORTCUTS</p>
-            <h2 id="shortcutExampleTitle" data-i18n="shortcutExampleTitle">激活快捷键示例</h2>
-          </div>
-          <span class="chip" data-i18n="chromePageChip">Chrome 页面</span>
-        </div>
-
-        <div class="shortcut-card" aria-label="Chrome 快捷键页示例" data-i18n-aria-label="shortcutCardAria">
-          <div class="shortcut-card-head">
-            <img src="assets/icon-48.png" alt="">
-            <strong>Eazy Tab Control</strong>
-          </div>
-
-          <div class="shortcut-row is-disabled">
-            <span class="shortcut-command" data-i18n="shortcutActivateExtension">激活该扩展程序</span>
-            <span class="shortcut-key" data-i18n="shortcutUnset">未设置</span>
-            <span class="shortcut-edit" aria-hidden="true"></span>
-            <span class="shortcut-clear" aria-hidden="true"></span>
-            <span class="shortcut-scope" data-i18n="shortcutScopeChrome">在 Chrome 中</span>
-          </div>
-
-          <div class="shortcut-row">
-            <span class="shortcut-command" data-i18n="commandCloseTabDescription">关闭当前标签页并按 Eazy 规则跳转</span>
-            <span class="shortcut-key">⌘W</span>
-            <span class="shortcut-edit" aria-hidden="true"></span>
-            <span class="shortcut-clear" aria-hidden="true"></span>
-            <span class="shortcut-scope" data-i18n="shortcutScopeChrome">在 Chrome 中</span>
-          </div>
-
-          <div class="shortcut-row">
-            <span class="shortcut-command" data-i18n="commandNewTabDescription">按 Eazy 规则新建标签页</span>
-            <span class="shortcut-key">⌘T</span>
-            <span class="shortcut-edit" aria-hidden="true"></span>
-            <span class="shortcut-clear" aria-hidden="true"></span>
-            <span class="shortcut-scope" data-i18n="shortcutScopeChrome">在 Chrome 中</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    </main>
-    <script src="i18n.js"></script>
-    <script src="options.js"></script>
-  </body>
+    </div>
+    <footer><button type="button" id="resetSettings" data-i18n="resetSettings">恢复默认</button><span class="status" role="status"></span></footer>
+  </main>
+</body>
 </html>
