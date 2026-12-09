@@ -61,7 +61,7 @@ test("existing 1.0 preferences survive updates and concurrent writes from two pa
   await chrome.storage.sync.set({ [SETTINGS_KEY]: { closeLastTabAction: "close-window", newTabActive: false } });
   await Promise.all([save("newTabPosition", "last"), save("closeReturnTarget", "opener")]);
   assert.deepEqual((await chrome.storage.sync.get(SETTINGS_KEY))[SETTINGS_KEY], {
-    newTabPosition: "last", closeReturnTarget: "opener", closeLastTabAction: "close-window", newTabActive: false
+    newTabPosition: "last", closeReturnTarget: "opener", newTabActive: false
   });
   assert.deepEqual(normalize({ closeReturnTarget: "outdated", newTabActive: "false" }), defaults);
 });
@@ -111,23 +111,13 @@ test("interleaved activation, detach, and window removal preserve the other wind
   assert.deepEqual((await chrome.storage.session.get(historyKey))[historyKey], { 10: [1] });
 });
 
-test("last tab replacement is created before removing the old tab, including on failure", async () => {
-  windowTabs(1);
-  await save("closeLastTabAction", "replace");
-  await run("close-tab", 1);
-  assert.deepEqual(calls, [["create", { windowId: 10, active: true }], ["remove", 1]]);
-  calls.length = 0;
-  const create = chrome.tabs.create;
-  try {
-    chrome.tabs.create = async () => { throw Error("window closed"); };
-    assert.equal((await run("close-tab", 1)).ok, false);
-    assert.deepEqual(calls, []);
-  } finally {
-    chrome.tabs.create = create;
+test("closing the last tab also closes the window with legacy replacement preferences", async () => {
+  for (const stored of [{}, { closeLastTabAction: "replace" }]) {
+    await chrome.storage.sync.set({ [SETTINGS_KEY]: stored });
+    windowTabs(1);
+    assert.equal((await run("close-tab", 1)).ok, true);
+    assert.deepEqual(calls, [["remove", 1]]);
   }
-  await save("closeLastTabAction", "close-window");
-  await run("close-tab", 1);
-  assert.deepEqual(calls, [["remove", 1]]);
 });
 
 test("native new tab is placed to the left in background, ordinary links keep their placement", async () => {

@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "按 Chrome 默认关闭窗口" },
   "toastSaved": { "message": "已保存" },
   "toastReset": { "message": "已恢复默认设置" },
+  "lastTabNote": { "message": "关闭最后一个标签页时，窗口会一起关闭。" },
   "scopeNote": { "message": "使用 Chrome 自带的新建、关闭快捷键或标签栏的 + 和 ×，即可应用规则，无需绑定快捷键。" },
   "operationFailed": { "message": "操作未完成，请重试。" }
 }

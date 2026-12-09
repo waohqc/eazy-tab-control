@@ -23,15 +23,15 @@ Click **Eazy Tab Control** in Chrome’s extensions menu to change the everyday 
 | --- | --- |
 | Open a new tab | Place it before or after the current tab, or at either end of the window. Switch to it immediately or keep reading the current tab. |
 | Close the active tab | Return to the last active tab in this window, the tab that opened it, a neighbor, the first or last tab, or Chrome’s default choice. |
-| Close the last tab | Use **Close current** in the extension to keep the window open with a fresh tab. Chrome’s own close shortcut or **×** closes the window. |
+| Close the last tab | Closing the last tab also closes its window, whether you use the extension, the keyboard, or **×**. |
 
-The placement rule applies to Chrome’s default new-tab page. Links you open in new tabs keep their usual positions. The separate shortcuts shown under **Extension shortcuts** are optional.
+The placement rule applies to Chrome’s default new-tab page. Links you open in new tabs keep their usual positions.
 
 ![Full settings showing a new tab after B and the return target set to Last active](docs/images/settings-en.png)
 
 ## Privacy
 
-Eazy checks a new tab’s initial address locally to recognize Chrome’s new-tab page. Tab IDs and their order stay in the current browser session. Only your four preferences can sync across devices through Chrome Sync. The extension has no account, analytics or developer-operated server. [Read the privacy policy](PRIVACY.md)
+Eazy checks a new tab’s initial address locally to recognize Chrome’s new-tab page. Tab IDs and their order stay in the current browser session. Only your three preferences can sync across devices through Chrome Sync. The extension has no account, analytics or developer-operated server. [Read the privacy policy](PRIVACY.md)
 
 ## Development
 

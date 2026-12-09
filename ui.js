@@ -24,13 +24,6 @@ function render(settings) {
   }
 }
 
-async function renderCommands() {
-  const commands = await chrome.commands.getAll();
-  for (const badge of document.querySelectorAll("[data-command]")) {
-    badge.textContent = commands.find(command => command.name === badge.dataset.command)?.shortcut || t("shortcutDisabled");
-  }
-}
-
 async function send(message) {
   const result = await chrome.runtime.sendMessage(message);
   if (!result?.ok) throw new Error("Worker operation failed");
@@ -73,7 +66,6 @@ async function init() {
     if (area === "sync" && changes[SETTINGS_KEY]) render(normalize(changes[SETTINGS_KEY].newValue));
   });
   onClick("#openOptions", () => chrome.runtime.openOptionsPage());
-  onClick("#openShortcuts", () => chrome.tabs.create({ url: "chrome://extensions/shortcuts" }));
   onClick("#resetSettings", async () => {
     await send({ type: "reset-settings" });
     notify(t("toastReset"));
@@ -86,9 +78,12 @@ async function init() {
       window.close();
     });
   }
-  window.addEventListener("focus", () => renderCommands().catch(() => notify(t("operationFailed"))));
+  const { os } = await chrome.runtime.getPlatformInfo();
+  for (const badge of document.querySelectorAll("[data-native-key]")) {
+    badge.textContent = (os === "mac" ? "⌘" : "Ctrl + ") + badge.dataset.nativeKey;
+  }
   render(await readSettings());
-  await renderCommands();
+
 }
 
 init().catch(() => notify(t("operationFailed")));

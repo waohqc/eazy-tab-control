@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Chrome-Standard nutzen und Fenster schließen" },
   "toastSaved": { "message": "Gespeichert" },
   "toastReset": { "message": "Standardeinstellungen wiederhergestellt" },
+  "lastTabNote": { "message": "Mit dem letzten Tab schließt sich auch das Fenster." },
   "scopeNote": { "message": "Die Regeln gelten für die üblichen Chrome-Tastenkürzel und die Schaltflächen + und ×. Keine Einrichtung erforderlich." },
   "operationFailed": { "message": "Die Aktion konnte nicht abgeschlossen werden. Bitte erneut versuchen." }
 }

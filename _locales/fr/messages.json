@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Utiliser Chrome par défaut et fermer la fenêtre" },
   "toastSaved": { "message": "Enregistré" },
   "toastReset": { "message": "Réglages réinitialisés" },
+  "lastTabNote": { "message": "Fermer le dernier onglet ferme aussi la fenêtre." },
   "scopeNote": { "message": "Les règles s’appliquent avec les raccourcis habituels de Chrome et les boutons + et ×, sans configuration." },
   "operationFailed": { "message": "L’action a échoué. Veuillez réessayer." }
 }

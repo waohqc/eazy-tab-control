@@ -10,13 +10,12 @@ export const choices = {
     "last-active": "returnLastActive", left: "returnLeft", right: "returnRight",
     opener: "returnOpener", first: "returnFirst", last: "returnLast",
     "chrome-default": "returnChromeDefault"
-  },
-  closeLastTabAction: { replace: "lastTabReplace", "close-window": "lastTabCloseWindow" }
+  }
 };
 
 export const defaults = {
   newTabPosition: "after-current", newTabActive: true,
-  closeReturnTarget: "last-active", closeLastTabAction: "replace"
+  closeReturnTarget: "last-active"
 };
 
 export function validSetting(key, value) {

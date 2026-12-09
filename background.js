@@ -120,10 +120,7 @@ async function runAction(action, commandTab) {
     return;
   }
 
-  if (tabs.length === 1 && settings.closeLastTabAction === "replace") {
-    const replacement = await chrome.tabs.create({ windowId, active: true });
-    controlledCreations.add(replacement.id);
-  } else if (tabs.length > 1 && current.active) {
+  if (tabs.length > 1 && current.active) {
     if (settings.closeReturnTarget === "opener" && current.openerTabId == null) {
       current.openerTabId = (await readLayout(windowId)).find(item => item.id === current.id)?.opener;
     }

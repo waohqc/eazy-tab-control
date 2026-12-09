@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Usar padrão do Chrome e fechar janela" },
   "toastSaved": { "message": "Salvo" },
   "toastReset": { "message": "Padrões restaurados" },
+  "lastTabNote": { "message": "Fechar a última guia também fecha a janela." },
   "scopeNote": { "message": "Use os atalhos normais do Chrome ou os botões + e ×. As regras funcionam sem configurar atalhos." },
   "operationFailed": { "message": "Não foi possível concluir a ação. Tente novamente." }
 }

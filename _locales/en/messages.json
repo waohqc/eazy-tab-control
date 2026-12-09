@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Use Chrome default and close window" },
   "toastSaved": { "message": "Saved" },
   "toastReset": { "message": "Defaults restored" },
+  "lastTabNote": { "message": "Closing the last tab closes its window." },
   "scopeNote": { "message": "Use Chrome’s normal new and close tab shortcuts or the + and × buttons. No shortcut setup is needed." },
   "operationFailed": { "message": "Couldn’t complete that action. Please try again." }
 }

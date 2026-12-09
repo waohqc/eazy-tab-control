@@ -11,15 +11,15 @@
   <main>
     <header class="brand"><img src="assets/icon-48.png" alt=""><h1>Eazy Tab Control</h1></header>
     <div class="actions">
-      <button type="button" class="action primary" data-action="new-tab"><span class="symbol" aria-hidden="true">＋</span><strong data-i18n="runNewTab">新建标签</strong><kbd data-command="eazy-new-tab"></kbd></button>
-      <button type="button" class="action" data-action="close-tab"><span class="symbol" aria-hidden="true">×</span><strong data-i18n="runCloseTab">关闭当前</strong><kbd data-command="eazy-close-tab"></kbd></button>
+      <button type="button" class="action primary" data-action="new-tab"><span class="symbol" aria-hidden="true">＋</span><strong data-i18n="runNewTab">新建标签</strong><kbd data-native-key="T"></kbd></button>
+      <button type="button" class="action" data-action="close-tab"><span class="symbol" aria-hidden="true">×</span><strong data-i18n="runCloseTab">关闭当前</strong><kbd data-native-key="W"></kbd></button>
     </div>
     <section class="card">
       <label class="field"><span data-i18n="newTabPositionTitle">新增标签页位置</span><select data-setting="newTabPosition"></select></label>
       <label class="field"><span data-i18n="closeReturnTitle">关闭后回到</span><select data-setting="closeReturnTarget"></select></label>
       <label class="field"><span data-i18n="newTabActiveLabel">新建后立即切换过去</span><input type="checkbox" data-setting="newTabActive"></label>
     </section>
-    <footer><button type="button" id="openOptions" data-i18n="openOptions">完整设置</button><button type="button" id="openShortcuts" data-i18n="openShortcuts">设置快捷键</button></footer>
+    <footer><button type="button" id="openOptions" data-i18n="openOptions">完整设置</button></footer>
     <p class="status" role="status"></p>
   </main>
 </body>

@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Chrome 기본값으로 창 닫기" },
   "toastSaved": { "message": "저장됨" },
   "toastReset": { "message": "기본 설정을 복원했습니다" },
+  "lastTabNote": { "message": "마지막 탭을 닫으면 창도 닫힙니다." },
   "scopeNote": { "message": "Chrome 기본 단축키나 탭 표시줄의 + 및 × 버튼으로 규칙이 적용됩니다. 별도의 단축키 설정은 필요 없습니다." },
   "operationFailed": { "message": "작업을 완료할 수 없습니다. 다시 시도해 주세요." }
 }

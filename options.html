@@ -8,32 +8,29 @@
   <script type="module" src="ui.js"></script>
 </head>
 <body class="options">
-  <header class="topbar"><div class="brand"><img src="assets/icon-48.png" alt=""><strong>Eazy Tab Control</strong></div></header>
+  <header class="topbar"><div class="brand"><img src="assets/icon-128.png" alt=""><strong>Eazy Tab Control</strong></div></header>
   <main>
-    <h1 data-i18n="openOptions">完整设置</h1>
-    <p class="intro" data-i18n="scopeNote">使用 Chrome 自带的新建、关闭快捷键或标签栏的 + 和 ×，即可应用规则，无需绑定快捷键。</p>
-    <div class="layout">
-      <div class="rules">
-        <section class="card">
-          <h2 data-i18n="newTabHeading">新增标签页</h2>
-          <label class="field"><span data-i18n="newTabPositionTitle">新增标签页位置</span><select data-setting="newTabPosition"></select></label>
-          <div class="tab-preview" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span id="previewNew"><b aria-hidden="true">＋</b><span data-i18n="runNewTab">新建标签</span></span></div>
-          <label class="field"><span data-i18n="newTabActiveLabel">新建后立即切换过去</span><input type="checkbox" data-setting="newTabActive"></label>
-        </section>
-        <section class="card">
-          <h2 data-i18n="closeHeading">关闭后回到</h2>
-          <label class="field"><span data-i18n="closeReturnTitle">关闭后回到</span><select data-setting="closeReturnTarget"></select></label>
-          <label class="field"><span data-i18n="closeLastTabTitle">扩展关闭最后一个标签时</span><select data-setting="closeLastTabAction"></select></label>
-        </section>
+    <div class="intro"><h1 data-i18n="openOptions">完整设置</h1><p data-i18n="scopeNote"></p></div>
+    <section class="preview-stage" aria-hidden="true">
+      <div class="mock-window">
+        <div class="window-bar"><i></i><i></i><i></i></div>
+        <div class="tab-preview"><span>A</span><span>B</span><span>C</span><span id="previewNew">＋ <b data-i18n="runNewTab">新建标签</b></span></div>
+        <div class="preview-paper"><i></i><i></i><i></i></div>
       </div>
-      <section class="card shortcuts">
-        <h2 data-i18n="currentShortcutsAria">扩展专用快捷键</h2>
-        <div class="field"><span data-i18n="runNewTab">新建标签</span><kbd data-command="eazy-new-tab"></kbd></div>
-        <div class="field"><span data-i18n="runCloseTab">关闭当前</span><kbd data-command="eazy-close-tab"></kbd></div>
-        <button type="button" id="openShortcuts" data-i18n="openShortcuts">设置快捷键</button>
+    </section>
+    <div class="layout">
+      <section class="card">
+        <div class="section-head"><h2 data-i18n="newTabHeading"></h2><kbd data-native-key="T"></kbd></div>
+        <label class="field"><span data-i18n="newTabPositionTitle"></span><select data-setting="newTabPosition"></select></label>
+        <label class="field"><span data-i18n="newTabActiveLabel"></span><input type="checkbox" data-setting="newTabActive"></label>
+      </section>
+      <section class="card">
+        <div class="section-head"><h2 data-i18n="runCloseTab"></h2><kbd data-native-key="W"></kbd></div>
+        <label class="field"><span data-i18n="closeReturnTitle"></span><select data-setting="closeReturnTarget"></select></label>
+        <p class="last-note" data-i18n="lastTabNote"></p>
       </section>
     </div>
-    <footer><button type="button" id="resetSettings" data-i18n="resetSettings">恢复默认</button><span class="status" role="status"></span></footer>
+    <footer><button type="button" id="resetSettings" data-i18n="resetSettings"></button><span class="status" role="status"></span></footer>
   </main>
 </body>
 </html>

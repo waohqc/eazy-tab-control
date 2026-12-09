@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Usar Chrome predeterminado y cerrar ventana" },
   "toastSaved": { "message": "Guardado" },
   "toastReset": { "message": "Valores restaurados" },
+  "lastTabNote": { "message": "Al cerrar la última pestaña, se cierra la ventana." },
   "scopeNote": { "message": "Usa los atajos habituales de Chrome o los botones + y ×. Las reglas se aplican sin configurar atajos." },
   "operationFailed": { "message": "No se pudo completar la acción. Inténtalo de nuevo." }
 }

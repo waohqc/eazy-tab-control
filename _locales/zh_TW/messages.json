@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "依 Chrome 預設關閉視窗" },
   "toastSaved": { "message": "已儲存" },
   "toastReset": { "message": "已恢復預設設定" },
+  "lastTabNote": { "message": "關閉最後一個分頁時，視窗也會關閉。" },
   "scopeNote": { "message": "使用 Chrome 內建的開啟、關閉快速鍵或分頁列的 + 和 ×，即可套用規則，無須設定快速鍵。" },
   "operationFailed": { "message": "操作未完成，請再試一次。" }
 }

@@ -33,6 +33,7 @@
   "lastTabCloseWindow": { "message": "Chrome 既定でウィンドウを閉じる" },
   "toastSaved": { "message": "保存しました" },
   "toastReset": { "message": "既定の設定に戻しました" },
+  "lastTabNote": { "message": "最後のタブを閉じると、ウィンドウも閉じます。" },
   "scopeNote": { "message": "Chrome 標準のショートカットやタブバーの ＋ と × でルールが適用されます。キーの割り当ては不要です。" },
   "operationFailed": { "message": "操作を完了できませんでした。もう一度お試しください。" }
 }
