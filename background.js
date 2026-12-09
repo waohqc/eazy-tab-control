@@ -169,11 +169,15 @@ async function placeNativeTab(id, windowId, anchorId) {
 chrome.tabs.onCreated.addListener(tab => enqueue(async () => {
   const entry = tabEntry(tab);
   const controlled = controlledCreations.delete(tab.id);
-  if (!controlled && tab.active && !tab.pinned && entry.opener === null) {
+  if (!controlled && tab.active && !tab.pinned) {
     const url = tab.pendingUrl || tab.url;
     if (!url || defaultNewTab(url)) {
-      const history = (await chrome.storage.session.get(HISTORY_KEY))[HISTORY_KEY];
-      const anchor = history?.[tab.windowId]?.find(id => id !== tab.id);
+      // Chrome can assign the current tab as opener for both ⌘T and the + button.
+      let anchor = entry.opener;
+      if (anchor === null) {
+        const history = (await chrome.storage.session.get(HISTORY_KEY))[HISTORY_KEY];
+        anchor = history?.[tab.windowId]?.find(id => id !== tab.id);
+      }
       if (anchor !== undefined) {
         if (defaultNewTab(url)) {
           entry.opener = anchor;

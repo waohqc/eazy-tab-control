@@ -1,4 +1,4 @@
-# Chrome Web Store 提审资料 · 1.2.0
+# Chrome Web Store 提审资料 · 1.2.1
 
 ## 简体中文商店说明
 

@@ -175,3 +175,28 @@ test("native close resolves shifted neighbors and leaves background closes alone
     assert.deepEqual(calls, []);
   }
 });
+
+test("native new tabs with Chrome's opener use it even without activation history", async () => {
+  for (const [initialUrl, finalUrl, expected] of [
+    ["chrome://newtab/", "chrome://newtab/", true],
+    ["", "chrome://newtab/", true],
+    ["", "https://example.org/", false],
+    ["https://example.org/", "https://example.org/", false]
+  ]) {
+    windowTabs();
+    await chrome.storage.session.set({ [historyKey]: {} });
+    await save("newTabPosition", "after-current");
+    await save("newTabActive", true);
+    tabs.get(3).active = false;
+    const fresh = { id: 77, index: 5, windowId: 10, active: true, pinned: false,
+      openerTabId: 3, url: initialUrl };
+    tabs.set(fresh.id, fresh);
+    chrome.tabs.move = async (id, options) => calls.push(["move", id, options]);
+    chrome.tabs.onCreated.fire({ ...fresh });
+    await save("newTabActive", true);
+    fresh.url = finalUrl;
+    chrome.tabs.onUpdated.fire(fresh.id, { url: finalUrl }, fresh);
+    await save("newTabActive", true);
+    assert.deepEqual(calls, expected ? [["move", 77, { index: 3 }]] : []);
+  }
+});
